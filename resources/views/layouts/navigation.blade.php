@@ -4,6 +4,7 @@
         ['posts.index', 'Мәтіндер', 'posts.*'],
         ['analyze.index', 'Жылдам талдау', 'analyze.*'],
         ['alerts.index', 'Ескертулер', 'alerts.*'],
+        ['map.index', 'Карта', 'map.*'],
         ['categories.index', 'Санаттар', 'categories.*'],
         ['sources.index', 'Дереккөздер', 'sources.*'],
         ['reports.index', 'Есептер', 'reports.*'],

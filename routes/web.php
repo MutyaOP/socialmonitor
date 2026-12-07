@@ -4,6 +4,7 @@ use App\Http\Controllers\AlertController;
 use App\Http\Controllers\AnalyzeController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MapController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
@@ -49,6 +50,8 @@ Route::middleware('auth')->group(function () use ($admin) {
     Route::get('alerts', [AlertController::class, 'index'])->name('alerts.index');
     Route::post('alerts/scan', [AlertController::class, 'scan'])->name('alerts.scan');
     Route::patch('alerts/{alert}/close', [AlertController::class, 'close'])->name('alerts.close');
+
+    Route::get('map', [MapController::class, 'index'])->name('map.index');
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');

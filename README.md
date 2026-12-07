@@ -80,6 +80,17 @@ php artisan serve
 | Role-based access | `RoleMiddleware` |
 | Git | `git init && git add . && git commit`, затем push на GitHub/GitLab |
 
+## ЕГЖ 2: «Өңірлер картасы» (раздел «Карта»)
+
+- Страница `/map` (Admin и Оператор): карта Казахстана (Leaflet + OpenStreetMap), круги по городам —
+  цвет = уровень риска, размер = число текстов; рейтинг регионов, фильтр по периоду и категории,
+  из всплывающего окна — переход к текстам региона.
+- **Индекс риска региона 0–100** = доля негативных текстов × 0.5 + средняя тяжесть × 0.5;
+  ≥60 высокий, ≥40 средний. Веса, пороги и координаты — в `config/socialmonitor.php`.
+- Код: `app/Services/RegionMapService.php`, `app/Http/Controllers/MapController.php`,
+  `resources/views/map/index.blade.php`; тесты `tests/Feature/RegionMapTest.php`.
+- Отчёт: `ЕГЖ 2 Муталипов Алихан.docx` — жеке құжат, ЕГЖ №1 есебінің жалғасы (ЕГЖ 1 рәсімдеуімен), скрипт `docs/egzh2/make_egzh2.py`, суреттер `docs/egzh2/*.png`.
+
 ## Идеи для защиты / развития
 
 - Лексикон и словари вынесены в `config/socialmonitor.php` и БД — легко расширять без правки кода.
